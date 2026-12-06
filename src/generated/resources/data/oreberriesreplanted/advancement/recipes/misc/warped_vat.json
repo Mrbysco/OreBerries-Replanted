@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "oreberriesreplanted:warped_vat"
+        "recipes": "oreberriesreplanted:warped_vat"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

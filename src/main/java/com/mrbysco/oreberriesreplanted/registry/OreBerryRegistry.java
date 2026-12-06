@@ -1,5 +1,6 @@
 package com.mrbysco.oreberriesreplanted.registry;
 
+import com.mojang.serialization.MapCodec;
 import com.mrbysco.oreberriesreplanted.Reference;
 import com.mrbysco.oreberriesreplanted.block.OreBerryBushBlock;
 import com.mrbysco.oreberriesreplanted.block.OreEnum;
@@ -9,11 +10,11 @@ import com.mrbysco.oreberriesreplanted.item.EssenceBerryItem;
 import com.mrbysco.oreberriesreplanted.item.OreBerryItem;
 import com.mrbysco.oreberriesreplanted.item.TooltipBlockItem;
 import com.mrbysco.oreberriesreplanted.worldgen.OreBerryBushFeature;
-import com.mrbysco.oreberriesreplanted.worldgen.OreBerryBushFeatureConfig;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FlowerPotBlock;
 import net.minecraft.world.level.block.SoundType;
@@ -38,10 +39,10 @@ public class OreBerryRegistry {
 	public static final DeferredRegister<Fluid> FLUIDS = DeferredRegister.create(Registries.FLUID, Reference.MOD_ID);
 	public static final DeferredRegister<FluidType> FLUID_TYPES = DeferredRegister.create(NeoForgeRegistries.Keys.FLUID_TYPES, Reference.MOD_ID);
 	public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITY_TYPES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, Reference.MOD_ID);
-	public static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(Registries.FEATURE, Reference.MOD_ID);
+	public static final DeferredRegister<MapCodec<? extends Feature>> FEATURE_TYPES = DeferredRegister.create(Registries.FEATURE_TYPE, Reference.MOD_ID);
 
-	public static final Supplier<Feature<OreBerryBushFeatureConfig>> OREBERRY_FEATURE_CONFIG = FEATURES.register("oreberry_bush", () ->
-			new OreBerryBushFeature(OreBerryBushFeatureConfig.CODEC));
+	public static final Supplier<MapCodec<? extends Feature>> OREBERRY_FEATURE = FEATURE_TYPES.register("oreberry_bush", () ->
+			OreBerryBushFeature.CODEC);
 
 
 	//Fluids
@@ -71,18 +72,18 @@ public class OreBerryRegistry {
 	public static final DeferredBlock<OreBerryBushBlock> SILVER_OREBERRY_BUSH = BLOCKS.registerBlock("silver_oreberry_bush", (properties) -> new OreBerryBushBlock(properties, OreBerryRegistry.SILVER_OREBERRY, OreEnum.SILVER), () -> blockBuilder(Blocks.OAK_LEAVES.defaultMapColor()));
 	public static final DeferredBlock<OreBerryBushBlock> ESSENCE_BERRY_BUSH = BLOCKS.registerBlock("essence_berry_bush", (properties) -> new OreBerryBushBlock(properties, OreBerryRegistry.ESSENCE_BERRY, OreEnum.ESSENCE), () -> blockBuilder(Blocks.OAK_LEAVES.defaultMapColor()));
 
-	public static final DeferredBlock<FlowerPotBlock> POTTED_IRON_OREBERRY_BUSH = BLOCKS.registerBlock("potted_iron_oreberry_bush", (properties) -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, OreBerryRegistry.IRON_OREBERRY_BUSH, properties), () -> potBuilder());
-	public static final DeferredBlock<FlowerPotBlock> POTTED_GOLD_OREBERRY_BUSH = BLOCKS.registerBlock("potted_gold_oreberry_bush", (properties) -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, OreBerryRegistry.GOLD_OREBERRY_BUSH, properties), () -> potBuilder());
-	public static final DeferredBlock<FlowerPotBlock> POTTED_COPPER_OREBERRY_BUSH = BLOCKS.registerBlock("potted_copper_oreberry_bush", (properties) -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, OreBerryRegistry.COPPER_OREBERRY_BUSH, properties), () -> potBuilder());
-	public static final DeferredBlock<FlowerPotBlock> POTTED_TIN_OREBERRY_BUSH = BLOCKS.registerBlock("potted_tin_oreberry_bush", (properties) -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, OreBerryRegistry.TIN_OREBERRY_BUSH, properties), () -> potBuilder());
-	public static final DeferredBlock<FlowerPotBlock> POTTED_ALUMINUM_OREBERRY_BUSH = BLOCKS.registerBlock("potted_aluminum_oreberry_bush", (properties) -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, OreBerryRegistry.ALUMINUM_OREBERRY_BUSH, properties), () -> potBuilder());
-	public static final DeferredBlock<FlowerPotBlock> POTTED_LEAD_OREBERRY_BUSH = BLOCKS.registerBlock("potted_lead_oreberry_bush", (properties) -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, OreBerryRegistry.LEAD_OREBERRY_BUSH, properties), () -> potBuilder());
-	public static final DeferredBlock<FlowerPotBlock> POTTED_NICKEL_OREBERRY_BUSH = BLOCKS.registerBlock("potted_nickel_oreberry_bush", (properties) -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, OreBerryRegistry.NICKEL_OREBERRY_BUSH, properties), () -> potBuilder());
-	public static final DeferredBlock<FlowerPotBlock> POTTED_URANIUM_OREBERRY_BUSH = BLOCKS.registerBlock("potted_uranium_oreberry_bush", (properties) -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, OreBerryRegistry.URANIUM_OREBERRY_BUSH, properties), () -> potBuilder());
-	public static final DeferredBlock<FlowerPotBlock> POTTED_OSMIUM_OREBERRY_BUSH = BLOCKS.registerBlock("potted_osmium_oreberry_bush", (properties) -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, OreBerryRegistry.OSMIUM_OREBERRY_BUSH, properties), () -> potBuilder());
-	public static final DeferredBlock<FlowerPotBlock> POTTED_ZINC_OREBERRY_BUSH = BLOCKS.registerBlock("potted_zinc_oreberry_bush", (properties) -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, OreBerryRegistry.ZINC_OREBERRY_BUSH, properties), () -> potBuilder());
-	public static final DeferredBlock<FlowerPotBlock> POTTED_SILVER_OREBERRY_BUSH = BLOCKS.registerBlock("potted_silver_oreberry_bush", (properties) -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, OreBerryRegistry.SILVER_OREBERRY_BUSH, properties), () -> potBuilder());
-	public static final DeferredBlock<FlowerPotBlock> POTTED_ESSENCE_BERRY_BUSH = BLOCKS.registerBlock("potted_essence_berry_bush", (properties) -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, OreBerryRegistry.ESSENCE_BERRY_BUSH, properties), () -> potBuilder());
+	public static final DeferredBlock<FlowerPotBlock> POTTED_IRON_OREBERRY_BUSH = BLOCKS.registerBlock("potted_iron_oreberry_bush", (properties) -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, OreBerryRegistry.IRON_OREBERRY_BUSH, properties), OreBerryRegistry::potBuilder);
+	public static final DeferredBlock<FlowerPotBlock> POTTED_GOLD_OREBERRY_BUSH = BLOCKS.registerBlock("potted_gold_oreberry_bush", (properties) -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, OreBerryRegistry.GOLD_OREBERRY_BUSH, properties), OreBerryRegistry::potBuilder);
+	public static final DeferredBlock<FlowerPotBlock> POTTED_COPPER_OREBERRY_BUSH = BLOCKS.registerBlock("potted_copper_oreberry_bush", (properties) -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, OreBerryRegistry.COPPER_OREBERRY_BUSH, properties), OreBerryRegistry::potBuilder);
+	public static final DeferredBlock<FlowerPotBlock> POTTED_TIN_OREBERRY_BUSH = BLOCKS.registerBlock("potted_tin_oreberry_bush", (properties) -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, OreBerryRegistry.TIN_OREBERRY_BUSH, properties), OreBerryRegistry::potBuilder);
+	public static final DeferredBlock<FlowerPotBlock> POTTED_ALUMINUM_OREBERRY_BUSH = BLOCKS.registerBlock("potted_aluminum_oreberry_bush", (properties) -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, OreBerryRegistry.ALUMINUM_OREBERRY_BUSH, properties), OreBerryRegistry::potBuilder);
+	public static final DeferredBlock<FlowerPotBlock> POTTED_LEAD_OREBERRY_BUSH = BLOCKS.registerBlock("potted_lead_oreberry_bush", (properties) -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, OreBerryRegistry.LEAD_OREBERRY_BUSH, properties), OreBerryRegistry::potBuilder);
+	public static final DeferredBlock<FlowerPotBlock> POTTED_NICKEL_OREBERRY_BUSH = BLOCKS.registerBlock("potted_nickel_oreberry_bush", (properties) -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, OreBerryRegistry.NICKEL_OREBERRY_BUSH, properties), OreBerryRegistry::potBuilder);
+	public static final DeferredBlock<FlowerPotBlock> POTTED_URANIUM_OREBERRY_BUSH = BLOCKS.registerBlock("potted_uranium_oreberry_bush", (properties) -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, OreBerryRegistry.URANIUM_OREBERRY_BUSH, properties), OreBerryRegistry::potBuilder);
+	public static final DeferredBlock<FlowerPotBlock> POTTED_OSMIUM_OREBERRY_BUSH = BLOCKS.registerBlock("potted_osmium_oreberry_bush", (properties) -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, OreBerryRegistry.OSMIUM_OREBERRY_BUSH, properties), OreBerryRegistry::potBuilder);
+	public static final DeferredBlock<FlowerPotBlock> POTTED_ZINC_OREBERRY_BUSH = BLOCKS.registerBlock("potted_zinc_oreberry_bush", (properties) -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, OreBerryRegistry.ZINC_OREBERRY_BUSH, properties), OreBerryRegistry::potBuilder);
+	public static final DeferredBlock<FlowerPotBlock> POTTED_SILVER_OREBERRY_BUSH = BLOCKS.registerBlock("potted_silver_oreberry_bush", (properties) -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, OreBerryRegistry.SILVER_OREBERRY_BUSH, properties), OreBerryRegistry::potBuilder);
+	public static final DeferredBlock<FlowerPotBlock> POTTED_ESSENCE_BERRY_BUSH = BLOCKS.registerBlock("potted_essence_berry_bush", (properties) -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, OreBerryRegistry.ESSENCE_BERRY_BUSH, properties), OreBerryRegistry::potBuilder);
 
 	public static final DeferredBlock<VatBlock> OAK_VAT = BLOCKS.registerBlock("oak_vat", VatBlock::new, () -> blockBuilder(Blocks.OAK_PLANKS.defaultMapColor()));
 	public static final DeferredBlock<VatBlock> SPRUCE_VAT = BLOCKS.registerBlock("spruce_vat", VatBlock::new, () -> blockBuilder(Blocks.SPRUCE_PLANKS.defaultMapColor()));
@@ -145,26 +146,7 @@ public class OreBerryRegistry {
 	}
 
 	private static BlockBehaviour.Properties potBuilder() {
-		return BlockBehaviour.Properties.of().instabreak().noOcclusion().pushReaction(PushReaction.DESTROY);
-	}
-
-	public static void registerBlockData() {
-		registerPottablePlant(IRON_OREBERRY_BUSH, POTTED_IRON_OREBERRY_BUSH);
-		registerPottablePlant(GOLD_OREBERRY_BUSH, POTTED_GOLD_OREBERRY_BUSH);
-		registerPottablePlant(COPPER_OREBERRY_BUSH, POTTED_COPPER_OREBERRY_BUSH);
-		registerPottablePlant(TIN_OREBERRY_BUSH, POTTED_TIN_OREBERRY_BUSH);
-		registerPottablePlant(ALUMINUM_OREBERRY_BUSH, POTTED_ALUMINUM_OREBERRY_BUSH);
-		registerPottablePlant(LEAD_OREBERRY_BUSH, POTTED_LEAD_OREBERRY_BUSH);
-		registerPottablePlant(NICKEL_OREBERRY_BUSH, POTTED_NICKEL_OREBERRY_BUSH);
-		registerPottablePlant(URANIUM_OREBERRY_BUSH, POTTED_URANIUM_OREBERRY_BUSH);
-		registerPottablePlant(OSMIUM_OREBERRY_BUSH, POTTED_OSMIUM_OREBERRY_BUSH);
-		registerPottablePlant(ZINC_OREBERRY_BUSH, POTTED_ZINC_OREBERRY_BUSH);
-		registerPottablePlant(SILVER_OREBERRY_BUSH, POTTED_SILVER_OREBERRY_BUSH);
-		registerPottablePlant(ESSENCE_BERRY_BUSH, POTTED_ESSENCE_BERRY_BUSH);
-	}
-
-	private static void registerPottablePlant(Supplier<OreBerryBushBlock> plant, Supplier<FlowerPotBlock> pottedPlant) {
-		((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(Objects.requireNonNull(BuiltInRegistries.BLOCK.getKey(plant.get())), pottedPlant);
+		return BlockBehaviour.Properties.of().instabreak().noOcclusion().pushReaction(PushReaction.POPPED);
 	}
 
 	public static void load() {

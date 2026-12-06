@@ -7,7 +7,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.data.worldgen.placement.PlacementUtils;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.placement.BiomeFilter;
 import net.minecraft.world.level.levelgen.placement.InSquarePlacement;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
@@ -34,20 +34,20 @@ public class OreBerryPlacements {
 	}
 
 	public static void bootstrap(BootstrapContext<PlacedFeature> context) {
-		HolderGetter<ConfiguredFeature<?, ?>> holdergetter = context.lookup(Registries.CONFIGURED_FEATURE);
+		HolderGetter<Feature> configuredFeatures = context.lookup(Registries.FEATURE);
 
-		PlacementUtils.register(context, IRON_OREBERRY_BUSH_FEATURE, holdergetter.getOrThrow(OreBerryFeatures.IRON_OREBERRY_BUSH_FEATURE), getBushPlacements(-64, 64, 5));
-		PlacementUtils.register(context, GOLD_OREBERRY_BUSH_FEATURE, holdergetter.getOrThrow(OreBerryFeatures.GOLD_OREBERRY_BUSH_FEATURE), getBushPlacements(-64, 32, 8));
-		PlacementUtils.register(context, COPPER_OREBERRY_BUSH_FEATURE, holdergetter.getOrThrow(OreBerryFeatures.COPPER_OREBERRY_BUSH_FEATURE), getBushPlacements(-44, 60, 3));
-		PlacementUtils.register(context, TIN_OREBERRY_BUSH_FEATURE, holdergetter.getOrThrow(OreBerryFeatures.TIN_OREBERRY_BUSH_FEATURE), getBushPlacements(-44, 60, 3));
-		PlacementUtils.register(context, ALUMINUM_OREBERRY_BUSH_FEATURE, holdergetter.getOrThrow(OreBerryFeatures.ALUMINUM_OREBERRY_BUSH_FEATURE), getBushPlacements(-44, 60, 2));
-		PlacementUtils.register(context, LEAD_OREBERRY_BUSH_FEATURE, holdergetter.getOrThrow(OreBerryFeatures.LEAD_OREBERRY_BUSH_FEATURE), getBushPlacements(-64, 40, 7));
-		PlacementUtils.register(context, NICKEL_OREBERRY_BUSH_FEATURE, holdergetter.getOrThrow(OreBerryFeatures.NICKEL_OREBERRY_BUSH_FEATURE), getBushPlacements(-64, 120, 5));
-		PlacementUtils.register(context, URANIUM_OREBERRY_BUSH_FEATURE, holdergetter.getOrThrow(OreBerryFeatures.URANIUM_OREBERRY_BUSH_FEATURE), getBushPlacements(-64, 60, 5));
-		PlacementUtils.register(context, OSMIUM_OREBERRY_BUSH_FEATURE, holdergetter.getOrThrow(OreBerryFeatures.OSMIUM_OREBERRY_BUSH_FEATURE), getBushPlacements(-64, 60, 6));
-		PlacementUtils.register(context, ZINC_OREBERRY_BUSH_FEATURE, holdergetter.getOrThrow(OreBerryFeatures.ZINC_OREBERRY_BUSH_FEATURE), getBushPlacements(-64, 70, 6));
-		PlacementUtils.register(context, SILVER_OREBERRY_BUSH_FEATURE, holdergetter.getOrThrow(OreBerryFeatures.SILVER_OREBERRY_BUSH_FEATURE), getBushPlacements(-64, 40, 7));
-		PlacementUtils.register(context, ESSENCE_BERRY_BUSH_FEATURE, holdergetter.getOrThrow(OreBerryFeatures.ESSENCE_BERRY_BUSH_FEATURE), getBushPlacements(-64, 32, 6));
+		PlacementUtils.register(context, IRON_OREBERRY_BUSH_FEATURE, configuredFeatures.getOrThrow(OreBerryFeatures.IRON_OREBERRY_BUSH_FEATURE), getBushPlacements(-64, 64, 5));
+		PlacementUtils.register(context, GOLD_OREBERRY_BUSH_FEATURE, configuredFeatures.getOrThrow(OreBerryFeatures.GOLD_OREBERRY_BUSH_FEATURE), getBushPlacements(-64, 32, 8));
+		PlacementUtils.register(context, COPPER_OREBERRY_BUSH_FEATURE, configuredFeatures.getOrThrow(OreBerryFeatures.COPPER_OREBERRY_BUSH_FEATURE), getBushPlacements(-44, 60, 3));
+		PlacementUtils.register(context, TIN_OREBERRY_BUSH_FEATURE, configuredFeatures.getOrThrow(OreBerryFeatures.TIN_OREBERRY_BUSH_FEATURE), getBushPlacements(-44, 60, 3));
+		PlacementUtils.register(context, ALUMINUM_OREBERRY_BUSH_FEATURE, configuredFeatures.getOrThrow(OreBerryFeatures.ALUMINUM_OREBERRY_BUSH_FEATURE), getBushPlacements(-44, 60, 2));
+		PlacementUtils.register(context, LEAD_OREBERRY_BUSH_FEATURE, configuredFeatures.getOrThrow(OreBerryFeatures.LEAD_OREBERRY_BUSH_FEATURE), getBushPlacements(-64, 40, 7));
+		PlacementUtils.register(context, NICKEL_OREBERRY_BUSH_FEATURE, configuredFeatures.getOrThrow(OreBerryFeatures.NICKEL_OREBERRY_BUSH_FEATURE), getBushPlacements(-64, 120, 5));
+		PlacementUtils.register(context, URANIUM_OREBERRY_BUSH_FEATURE, configuredFeatures.getOrThrow(OreBerryFeatures.URANIUM_OREBERRY_BUSH_FEATURE), getBushPlacements(-64, 60, 5));
+		PlacementUtils.register(context, OSMIUM_OREBERRY_BUSH_FEATURE, configuredFeatures.getOrThrow(OreBerryFeatures.OSMIUM_OREBERRY_BUSH_FEATURE), getBushPlacements(-64, 60, 6));
+		PlacementUtils.register(context, ZINC_OREBERRY_BUSH_FEATURE, configuredFeatures.getOrThrow(OreBerryFeatures.ZINC_OREBERRY_BUSH_FEATURE), getBushPlacements(-64, 70, 6));
+		PlacementUtils.register(context, SILVER_OREBERRY_BUSH_FEATURE, configuredFeatures.getOrThrow(OreBerryFeatures.SILVER_OREBERRY_BUSH_FEATURE), getBushPlacements(-64, 40, 7));
+		PlacementUtils.register(context, ESSENCE_BERRY_BUSH_FEATURE, configuredFeatures.getOrThrow(OreBerryFeatures.ESSENCE_BERRY_BUSH_FEATURE), getBushPlacements(-64, 32, 6));
 	}
 
 	public static List<PlacementModifier> getBushPlacements(int minY, int maxY, int rarity) {

@@ -8,12 +8,11 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.levelgen.placement.PlacementContext;
 import net.minecraft.world.level.levelgen.placement.PlacementModifier;
-import net.minecraft.world.level.levelgen.placement.PlacementModifierType;
-import org.jetbrains.annotations.NotNull;
 
-import java.util.stream.Stream;
+import java.util.function.Consumer;
 
-public class ChanceRangePlacement extends PlacementModifier {
+public record ChanceRangePlacement(int bottomOffset, int topOffset, int maximum,
+                                   int rarity) implements PlacementModifier {
 	public static final MapCodec<ChanceRangePlacement> CODEC = RecordCodecBuilder.mapCodec((builder) ->
 			builder.group(
 					Codec.INT.fieldOf("bottom_offset").orElse(0).forGetter((config) -> config.bottomOffset),
@@ -21,34 +20,19 @@ public class ChanceRangePlacement extends PlacementModifier {
 					Codec.INT.fieldOf("maximum").orElse(0).forGetter((config) -> config.maximum),
 					Codec.INT.fieldOf("rarity").orElse(0).forGetter((config) -> config.rarity)
 			).apply(builder, ChanceRangePlacement::new));
-	public final int bottomOffset;
-	public final int topOffset;
-	public final int maximum;
-	public final int rarity;
 
-	public ChanceRangePlacement(int bottomOffset, int topOffset, int maximum, int rarity) {
-		this.bottomOffset = bottomOffset;
-		this.topOffset = topOffset;
-		this.maximum = maximum;
-		this.rarity = rarity;
-	}
-
-	@NotNull
 	@Override
-	public Stream<BlockPos> getPositions(@NotNull PlacementContext context, RandomSource random, @NotNull BlockPos pos) {
-		if (random.nextInt(rarity) == 0) {
-			int i = pos.getX();
-			int j = pos.getZ();
-			int k = random.nextInt(maximum - topOffset) + bottomOffset;
-			return Stream.of(new BlockPos(i, k, j));
-		} else {
-			return Stream.empty();
+	public void modify(PlacementContext placementContext, RandomSource randomSource, BlockPos blockPos, Consumer<BlockPos> consumer) {
+		if (randomSource.nextInt(rarity) == 0) {
+			int i = blockPos.getX();
+			int j = blockPos.getZ();
+			int k = randomSource.nextInt(maximum - topOffset) + bottomOffset;
+			consumer.accept(new BlockPos(i, k, j));
 		}
 	}
 
-	@NotNull
 	@Override
-	public PlacementModifierType<?> type() {
+	public MapCodec<? extends PlacementModifier> codec() {
 		return OreBerryPlacementModifiers.CAVE_EDGE_RANGE.get();
 	}
 }

@@ -22,7 +22,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "oreberriesreplanted:vat/silver_nugget"
+        "recipes": "oreberriesreplanted:vat/silver_nugget"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

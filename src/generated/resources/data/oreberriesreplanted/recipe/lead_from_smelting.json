@@ -9,7 +9,6 @@
     }
   ],
   "type": "oreberriesreplanted:furnace",
-  "category": "misc",
   "cookingtime": 200,
   "experience": 0.2,
   "ingredient": "oreberriesreplanted:lead_oreberry",

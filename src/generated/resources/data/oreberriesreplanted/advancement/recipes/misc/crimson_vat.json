@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "oreberriesreplanted:crimson_vat"
+        "recipes": "oreberriesreplanted:crimson_vat"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -16,13 +16,13 @@ credits="Lanse505 for the idea of crushing oreberries into juice that evaporates
 [[dependencies.oreberriesreplanted]]
 modId="minecraft"
 type="REQUIRED"
-versionRange="[26.1.1,)"
+versionRange="[26.3,)"
 ordering="NONE"
 side="BOTH"
 [[dependencies.oreberriesreplanted]]
 modId="neoforge"
 type="REQUIRED"
-versionRange="[26.1.1.0-alpha,)"
+versionRange="[26.3.0.76,)"
 ordering="NONE"
 side="BOTH"
 [[mixins]]

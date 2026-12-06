@@ -1,6 +1,5 @@
 package com.mrbysco.oreberriesreplanted.block;
 
-import com.mojang.serialization.MapCodec;
 import com.mrbysco.oreberriesreplanted.blockentity.VatBlockEntity;
 import com.mrbysco.oreberriesreplanted.mixin.LivingEntityAccessor;
 import com.mrbysco.oreberriesreplanted.registry.OreBerryRegistry;
@@ -39,7 +38,6 @@ import javax.annotation.Nullable;
 import java.util.stream.Stream;
 
 public class VatBlock extends BaseEntityBlock {
-	public static final MapCodec<VatBlock> CODEC = simpleCodec(VatBlock::new);
 	private static final VoxelShape SHAPE = Stream.of(
 			Block.box(1, 0, 1, 15, 1, 15),
 			Block.box(1, 1, 0, 15, 8, 1),
@@ -53,10 +51,6 @@ public class VatBlock extends BaseEntityBlock {
 	}
 
 	@Override
-	protected MapCodec<? extends BaseEntityBlock> codec() {
-		return CODEC;
-	}
-
 	public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
 		return SHAPE;
 	}
@@ -122,7 +116,7 @@ public class VatBlock extends BaseEntityBlock {
 
 	@Override
 	public PushReaction getPistonPushReaction(BlockState state) {
-		return PushReaction.BLOCK;
+		return PushReaction.POPPED;
 	}
 
 	@Override

@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "oreberriesreplanted:cherry_vat"
+        "recipes": "oreberriesreplanted:cherry_vat"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "oreberriesreplanted:jungle_vat"
+        "recipes": "oreberriesreplanted:jungle_vat"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

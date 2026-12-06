@@ -9,7 +9,6 @@
     }
   ],
   "type": "oreberriesreplanted:blasting",
-  "category": "misc",
   "cookingtime": 100,
   "experience": 0.2,
   "ingredient": "oreberriesreplanted:uranium_oreberry",

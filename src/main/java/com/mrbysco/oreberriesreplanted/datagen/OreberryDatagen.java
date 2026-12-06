@@ -9,6 +9,7 @@ import com.mrbysco.oreberriesreplanted.registry.LiquidReg;
 import com.mrbysco.oreberriesreplanted.registry.OreBerryRegistry;
 import com.mrbysco.oreberriesreplanted.worldgen.OreBerryFeatures;
 import com.mrbysco.oreberriesreplanted.worldgen.OreBerryPlacements;
+import net.minecraft.advancements.Advancement;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.ModelProvider;
@@ -20,18 +21,15 @@ import net.minecraft.client.data.models.model.TextureMapping;
 import net.minecraft.client.data.models.model.TextureSlot;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.HolderLookup.Provider;
-import net.minecraft.core.HolderSet;
-import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.data.loot.LootTableProvider;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
@@ -40,6 +38,7 @@ import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.FlowerPotBlock;
@@ -52,10 +51,10 @@ import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.conditions.NotCondition;
 import net.neoforged.neoforge.common.conditions.TagEmptyCondition;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
-import net.neoforged.neoforge.common.data.DatapackBuiltinEntriesProvider;
 import net.neoforged.neoforge.common.data.ItemTagsProvider;
 import net.neoforged.neoforge.common.data.LanguageProvider;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
+import net.neoforged.neoforge.data.event.GatherDataRegistryEntriesEvent;
 import net.neoforged.neoforge.fluids.BaseFlowingFluid;
 import net.neoforged.neoforge.fluids.crafting.FluidIngredient;
 import net.neoforged.neoforge.registries.DeferredBlock;
@@ -63,7 +62,6 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
@@ -71,91 +69,74 @@ import java.util.concurrent.CompletableFuture;
 @EventBusSubscriber
 public class OreberryDatagen {
 	@SubscribeEvent
+	static void onGatherRegistries(GatherDataRegistryEntriesEvent event) {
+		event.recipe(OreberryRecipeProvider::new);
+		event.lootTable(new LootTableProvider.SubProviderEntry(OreBerryBlockLoot::new, LootContextParamSets.BLOCK));
+
+		event.add(Registries.FEATURE, OreBerryFeatures::bootstrap);
+		event.add(Registries.PLACED_FEATURE, OreBerryPlacements::bootstrap);
+		event.add(NeoForgeRegistries.Keys.BIOME_MODIFIERS, OreBerryBiomeModifiers::bootstrap);
+	}
+
+	@SubscribeEvent
 	public static void gatherData(GatherDataEvent.Client event) {
-		DataGenerator generator = event.getGenerator();
-		PackOutput packOutput = generator.getPackOutput();
-		CompletableFuture<HolderLookup.Provider> lookupProvider = event.getLookupProvider();
+		event.createProvider(OreberryBlockTags::new);
+		event.createProvider(OreberryItemTags::new);
 
-		generator.addProvider(true, new OreBerryLoot(packOutput, lookupProvider));
-
-		BlockTagsProvider blockTagsProvider = new OreberryBlockTags(packOutput, lookupProvider);
-		generator.addProvider(true, blockTagsProvider);
-		generator.addProvider(true, new OreberryItemTags(packOutput, lookupProvider));
-		generator.addProvider(true, new OreberryRecipeProvider.Runner(packOutput, lookupProvider));
-
-		generator.addProvider(true, new OreBerryDatapack(packOutput, event.getLookupProvider(), Set.of(Reference.MOD_ID)));
-
-		generator.addProvider(true, new OreBerryLanguage(packOutput));
-		generator.addProvider(true, new OreBerryModels(packOutput));
+		event.createProvider(OreBerryLanguage::new);
+		event.createProvider(OreBerryModels::new);
 	}
 
-	private static class OreBerryDatapack extends DatapackBuiltinEntriesProvider {
-		public static final RegistrySetBuilder BUILDER = new RegistrySetBuilder()
-				.add(Registries.CONFIGURED_FEATURE, OreBerryFeatures::bootstrap)
-				.add(Registries.PLACED_FEATURE, OreBerryPlacements::bootstrap)
-				.add(NeoForgeRegistries.Keys.BIOME_MODIFIERS, OreBerryBiomeModifiers::bootstrap);
+	private static class OreBerryBlockLoot extends BlockLootSubProvider {
 
-		public OreBerryDatapack(PackOutput output, CompletableFuture<Provider> registries, Set<String> modIds) {
-			super(output, registries, BUILDER, modIds);
-		}
-	}
-
-	private static class OreBerryLoot extends LootTableProvider {
-		public OreBerryLoot(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-			super(packOutput, Set.of(), List.of(new SubProviderEntry(OreBerryBlocks::new, LootContextParamSets.BLOCK)), lookupProvider);
+		public OreBerryBlockLoot(Context context) {
+			super(Set.of(), FeatureFlags.REGISTRY.allFlags(), context);
 		}
 
-		private static class OreBerryBlocks extends BlockLootSubProvider {
+		@Override
+		protected void generate() {
+			this.dropSelf(OreBerryRegistry.IRON_OREBERRY_BUSH.get());
+			this.dropSelf(OreBerryRegistry.GOLD_OREBERRY_BUSH.get());
+			this.dropSelf(OreBerryRegistry.COPPER_OREBERRY_BUSH.get());
+			this.dropSelf(OreBerryRegistry.TIN_OREBERRY_BUSH.get());
+			this.dropSelf(OreBerryRegistry.ALUMINUM_OREBERRY_BUSH.get());
+			this.dropSelf(OreBerryRegistry.LEAD_OREBERRY_BUSH.get());
+			this.dropSelf(OreBerryRegistry.NICKEL_OREBERRY_BUSH.get());
+			this.dropSelf(OreBerryRegistry.URANIUM_OREBERRY_BUSH.get());
+			this.dropSelf(OreBerryRegistry.OSMIUM_OREBERRY_BUSH.get());
+			this.dropSelf(OreBerryRegistry.ZINC_OREBERRY_BUSH.get());
+			this.dropSelf(OreBerryRegistry.SILVER_OREBERRY_BUSH.get());
+			this.dropSelf(OreBerryRegistry.ESSENCE_BERRY_BUSH.get());
 
-			protected OreBerryBlocks(HolderLookup.Provider provider) {
-				super(Set.of(), FeatureFlags.REGISTRY.allFlags(), provider);
-			}
+			this.dropPottedContents(OreBerryRegistry.POTTED_IRON_OREBERRY_BUSH.get());
+			this.dropPottedContents(OreBerryRegistry.POTTED_GOLD_OREBERRY_BUSH.get());
+			this.dropPottedContents(OreBerryRegistry.POTTED_COPPER_OREBERRY_BUSH.get());
+			this.dropPottedContents(OreBerryRegistry.POTTED_TIN_OREBERRY_BUSH.get());
+			this.dropPottedContents(OreBerryRegistry.POTTED_ALUMINUM_OREBERRY_BUSH.get());
+			this.dropPottedContents(OreBerryRegistry.POTTED_LEAD_OREBERRY_BUSH.get());
+			this.dropPottedContents(OreBerryRegistry.POTTED_NICKEL_OREBERRY_BUSH.get());
+			this.dropPottedContents(OreBerryRegistry.POTTED_URANIUM_OREBERRY_BUSH.get());
+			this.dropPottedContents(OreBerryRegistry.POTTED_OSMIUM_OREBERRY_BUSH.get());
+			this.dropPottedContents(OreBerryRegistry.POTTED_ZINC_OREBERRY_BUSH.get());
+			this.dropPottedContents(OreBerryRegistry.POTTED_SILVER_OREBERRY_BUSH.get());
+			this.dropPottedContents(OreBerryRegistry.POTTED_ESSENCE_BERRY_BUSH.get());
 
-			@Override
-			protected void generate() {
-				this.dropSelf(OreBerryRegistry.IRON_OREBERRY_BUSH.get());
-				this.dropSelf(OreBerryRegistry.GOLD_OREBERRY_BUSH.get());
-				this.dropSelf(OreBerryRegistry.COPPER_OREBERRY_BUSH.get());
-				this.dropSelf(OreBerryRegistry.TIN_OREBERRY_BUSH.get());
-				this.dropSelf(OreBerryRegistry.ALUMINUM_OREBERRY_BUSH.get());
-				this.dropSelf(OreBerryRegistry.LEAD_OREBERRY_BUSH.get());
-				this.dropSelf(OreBerryRegistry.NICKEL_OREBERRY_BUSH.get());
-				this.dropSelf(OreBerryRegistry.URANIUM_OREBERRY_BUSH.get());
-				this.dropSelf(OreBerryRegistry.OSMIUM_OREBERRY_BUSH.get());
-				this.dropSelf(OreBerryRegistry.ZINC_OREBERRY_BUSH.get());
-				this.dropSelf(OreBerryRegistry.SILVER_OREBERRY_BUSH.get());
-				this.dropSelf(OreBerryRegistry.ESSENCE_BERRY_BUSH.get());
+			this.dropSelf(OreBerryRegistry.OAK_VAT.get());
+			this.dropSelf(OreBerryRegistry.SPRUCE_VAT.get());
+			this.dropSelf(OreBerryRegistry.BIRCH_VAT.get());
+			this.dropSelf(OreBerryRegistry.JUNGLE_VAT.get());
+			this.dropSelf(OreBerryRegistry.ACACIA_VAT.get());
+			this.dropSelf(OreBerryRegistry.DARK_OAK_VAT.get());
+			this.dropSelf(OreBerryRegistry.MANGROVE_VAT.get());
+			this.dropSelf(OreBerryRegistry.CHERRY_VAT.get());
+			this.dropSelf(OreBerryRegistry.CRIMSON_VAT.get());
+			this.dropSelf(OreBerryRegistry.WARPED_VAT.get());
+		}
 
-				this.dropPottedContents(OreBerryRegistry.POTTED_IRON_OREBERRY_BUSH.get());
-				this.dropPottedContents(OreBerryRegistry.POTTED_GOLD_OREBERRY_BUSH.get());
-				this.dropPottedContents(OreBerryRegistry.POTTED_COPPER_OREBERRY_BUSH.get());
-				this.dropPottedContents(OreBerryRegistry.POTTED_TIN_OREBERRY_BUSH.get());
-				this.dropPottedContents(OreBerryRegistry.POTTED_ALUMINUM_OREBERRY_BUSH.get());
-				this.dropPottedContents(OreBerryRegistry.POTTED_LEAD_OREBERRY_BUSH.get());
-				this.dropPottedContents(OreBerryRegistry.POTTED_NICKEL_OREBERRY_BUSH.get());
-				this.dropPottedContents(OreBerryRegistry.POTTED_URANIUM_OREBERRY_BUSH.get());
-				this.dropPottedContents(OreBerryRegistry.POTTED_OSMIUM_OREBERRY_BUSH.get());
-				this.dropPottedContents(OreBerryRegistry.POTTED_ZINC_OREBERRY_BUSH.get());
-				this.dropPottedContents(OreBerryRegistry.POTTED_SILVER_OREBERRY_BUSH.get());
-				this.dropPottedContents(OreBerryRegistry.POTTED_ESSENCE_BERRY_BUSH.get());
-
-				this.dropSelf(OreBerryRegistry.OAK_VAT.get());
-				this.dropSelf(OreBerryRegistry.SPRUCE_VAT.get());
-				this.dropSelf(OreBerryRegistry.BIRCH_VAT.get());
-				this.dropSelf(OreBerryRegistry.JUNGLE_VAT.get());
-				this.dropSelf(OreBerryRegistry.ACACIA_VAT.get());
-				this.dropSelf(OreBerryRegistry.DARK_OAK_VAT.get());
-				this.dropSelf(OreBerryRegistry.MANGROVE_VAT.get());
-				this.dropSelf(OreBerryRegistry.CHERRY_VAT.get());
-				this.dropSelf(OreBerryRegistry.CRIMSON_VAT.get());
-				this.dropSelf(OreBerryRegistry.WARPED_VAT.get());
-			}
-
-			@NotNull
-			@Override
-			protected Iterable<Block> getKnownBlocks() {
-				return (Iterable<Block>) OreBerryRegistry.BLOCKS.getEntries().stream().map(holder -> (Block) holder.get())::iterator;
-			}
+		@NotNull
+		@Override
+		protected Iterable<Block> getKnownBlocks() {
+			return (Iterable<Block>) OreBerryRegistry.BLOCKS.getEntries().stream().map(holder -> (Block) holder.get())::iterator;
 		}
 	}
 
@@ -465,7 +446,18 @@ public class OreberryDatagen {
 
 		@Override
 		protected void addTags(@NotNull HolderLookup.Provider provider) {
-			this.tag(BlockTags.MINEABLE_WITH_AXE).add(OreBerryRegistry.OAK_VAT.get(), OreBerryRegistry.SPRUCE_VAT.get(), OreBerryRegistry.BIRCH_VAT.get(), OreBerryRegistry.JUNGLE_VAT.get(), OreBerryRegistry.ACACIA_VAT.get(), OreBerryRegistry.DARK_OAK_VAT.get(), OreBerryRegistry.MANGROVE_VAT.get(), OreBerryRegistry.CHERRY_VAT.get(), OreBerryRegistry.CRIMSON_VAT.get(), OreBerryRegistry.WARPED_VAT.get());
+			this.tag(BlockTags.MINEABLE_WITH_AXE).add(
+					OreBerryRegistry.OAK_VAT.key(),
+					OreBerryRegistry.SPRUCE_VAT.key(),
+					OreBerryRegistry.BIRCH_VAT.key(),
+					OreBerryRegistry.JUNGLE_VAT.key(),
+					OreBerryRegistry.ACACIA_VAT.key(),
+					OreBerryRegistry.DARK_OAK_VAT.key(),
+					OreBerryRegistry.MANGROVE_VAT.key(),
+					OreBerryRegistry.CHERRY_VAT.key(),
+					OreBerryRegistry.CRIMSON_VAT.key(),
+					OreBerryRegistry.WARPED_VAT.key()
+			);
 		}
 	}
 
@@ -490,43 +482,43 @@ public class OreberryDatagen {
 
 		@Override
 		protected void addTags(@NotNull HolderLookup.Provider provider) {
-			this.tag(NUGGETS_COPPER).add(OreBerryRegistry.COPPER_NUGGET.get());
+			this.tag(NUGGETS_COPPER).add(OreBerryRegistry.COPPER_NUGGET.key());
 			this.tag(Tags.Items.NUGGETS).addTag(NUGGETS_COPPER);
 			this.tag(OREBERRIES_SMELTABLE).add(
-					OreBerryRegistry.IRON_OREBERRY.get(),
-					OreBerryRegistry.GOLD_OREBERRY.get(),
-					OreBerryRegistry.COPPER_OREBERRY.get(),
-					OreBerryRegistry.TIN_OREBERRY.get(),
-					OreBerryRegistry.ALUMINUM_OREBERRY.get(),
-					OreBerryRegistry.LEAD_OREBERRY.get(),
-					OreBerryRegistry.NICKEL_OREBERRY.get(),
-					OreBerryRegistry.URANIUM_OREBERRY.get(),
-					OreBerryRegistry.OSMIUM_OREBERRY.get(),
-					OreBerryRegistry.ZINC_OREBERRY.get(),
-					OreBerryRegistry.SILVER_OREBERRY.get()
+					OreBerryRegistry.IRON_OREBERRY.key(),
+					OreBerryRegistry.GOLD_OREBERRY.key(),
+					OreBerryRegistry.COPPER_OREBERRY.key(),
+					OreBerryRegistry.TIN_OREBERRY.key(),
+					OreBerryRegistry.ALUMINUM_OREBERRY.key(),
+					OreBerryRegistry.LEAD_OREBERRY.key(),
+					OreBerryRegistry.NICKEL_OREBERRY.key(),
+					OreBerryRegistry.URANIUM_OREBERRY.key(),
+					OreBerryRegistry.OSMIUM_OREBERRY.key(),
+					OreBerryRegistry.ZINC_OREBERRY.key(),
+					OreBerryRegistry.SILVER_OREBERRY.key()
 			);
 			this.tag(OREBERRIES)
 					.addTag(OREBERRIES_SMELTABLE)
-					.add(OreBerryRegistry.ESSENCE_BERRY.get());
+					.add(OreBerryRegistry.ESSENCE_BERRY.key());
 			this.tag(VATS).add(
-					OreBerryRegistry.OAK_VAT_ITEM.get(),
-					OreBerryRegistry.SPRUCE_VAT_ITEM.get(),
-					OreBerryRegistry.BIRCH_VAT_ITEM.get(),
-					OreBerryRegistry.JUNGLE_VAT_ITEM.get(),
-					OreBerryRegistry.ACACIA_VAT_ITEM.get(),
-					OreBerryRegistry.DARK_OAK_VAT_ITEM.get(),
-					OreBerryRegistry.MANGROVE_VAT_ITEM.get(),
-					OreBerryRegistry.CHERRY_VAT_ITEM.get(),
-					OreBerryRegistry.CRIMSON_VAT_ITEM.get(),
-					OreBerryRegistry.WARPED_VAT_ITEM.get()
+					OreBerryRegistry.OAK_VAT_ITEM.key(),
+					OreBerryRegistry.SPRUCE_VAT_ITEM.key(),
+					OreBerryRegistry.BIRCH_VAT_ITEM.key(),
+					OreBerryRegistry.JUNGLE_VAT_ITEM.key(),
+					OreBerryRegistry.ACACIA_VAT_ITEM.key(),
+					OreBerryRegistry.DARK_OAK_VAT_ITEM.key(),
+					OreBerryRegistry.MANGROVE_VAT_ITEM.key(),
+					OreBerryRegistry.CHERRY_VAT_ITEM.key(),
+					OreBerryRegistry.CRIMSON_VAT_ITEM.key(),
+					OreBerryRegistry.WARPED_VAT_ITEM.key()
 			);
 		}
 	}
 
 	public static class OreberryRecipeProvider extends RecipeProvider {
 
-		public OreberryRecipeProvider(HolderLookup.Provider provider, RecipeOutput recipeOutput) {
-			super(provider, recipeOutput);
+		public OreberryRecipeProvider(BootstrapContext<Recipe<?>> recipeOutput, BootstrapContext<Advancement> advancementOutput) {
+			super(recipeOutput, advancementOutput);
 		}
 
 		@Override
@@ -565,7 +557,7 @@ public class OreberryDatagen {
 
 		private void generateRecipes(RecipeOutput output, String type, ItemLike berry) {
 			TagKey<Item> nuggetTag = commonTag("nuggets/" + type);
-			Ingredient nuggetIngredient = Ingredient.of(tagSet(nuggetTag));
+			Ingredient nuggetIngredient = tag(nuggetTag);
 
 			RecipeOutput tagOutput = output.withConditions(new NotCondition(new TagEmptyCondition<>(nuggetTag)));
 
@@ -580,11 +572,7 @@ public class OreberryDatagen {
 			Identifier fluidLocation = Reference.modLoc(type + "_oreberry_juice");
 			VatRecipeBuilder.vat(nuggetIngredient, FluidIngredient.of(BuiltInRegistries.FLUID.getValue(fluidLocation)),
 							Ingredient.of(berry)).unlockedBy("has_berry", has(berry))
-					.save(tagOutput, Reference.modLoc("vat/" + type + "_nugget").toString());
-		}
-
-		private HolderSet<Item> tagSet(TagKey<Item> tagKey) {
-			return this.registries.lookupOrThrow(Registries.ITEM).getOrThrow(tagKey);
+					.save(tagOutput, Reference.modLoc("vat/" + type + "_nugget"));
 		}
 
 		private void generateVatRecipe(RecipeOutput recipeConsumer, ItemLike planks, ItemLike slab, ItemLike result) {
@@ -593,23 +581,6 @@ public class OreberryDatagen {
 
 		private static TagKey<Item> commonTag(String name) {
 			return ItemTags.create(Identifier.fromNamespaceAndPath("c", name));
-		}
-
-		public static class Runner extends RecipeProvider.Runner {
-			public Runner(PackOutput output, CompletableFuture<Provider> completableFuture) {
-				super(output, completableFuture);
-			}
-
-			@Override
-			protected RecipeProvider createRecipeProvider(@NotNull HolderLookup.Provider provider, @NotNull RecipeOutput recipeOutput) {
-				return new OreberryRecipeProvider(provider, recipeOutput);
-			}
-
-			@NotNull
-			@Override
-			public String getName() {
-				return "OreBerries Replanted Recipes";
-			}
 		}
 	}
 }

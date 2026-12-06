@@ -22,7 +22,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "oreberriesreplanted:tin_from_smelting"
+        "recipes": "oreberriesreplanted:tin_from_smelting"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

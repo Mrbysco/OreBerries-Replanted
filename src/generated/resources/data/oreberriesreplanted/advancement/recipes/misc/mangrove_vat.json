@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "oreberriesreplanted:mangrove_vat"
+        "recipes": "oreberriesreplanted:mangrove_vat"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -130,9 +130,9 @@ public class VatBER implements BlockEntityRenderer<VatBlockEntity, VatRenderStat
 				poseStack.translate(0.5, 1.0, 0.5);
 				poseStack.translate(0, -0.9, -0.1875);
 				poseStack.translate(0, i * 0.0625, 0.125);
-				poseStack.mulPose(Axis.XP.rotationDegrees((float) 90));
+				poseStack.rotateDegrees(Axis.XP, 90);
 				poseStack.translate(i * 0.0125, i * 0.0125, 0);
-				poseStack.mulPose(Axis.ZP.rotationDegrees(i * random.nextInt(360)));
+				poseStack.rotateDegrees(Axis.ZP, i * random.nextInt(360));
 				berryStack.submit(poseStack, nodeCollector, renderState.lightCoords, OverlayTexture.NO_OVERLAY, 0);
 				poseStack.popPose();
 			}

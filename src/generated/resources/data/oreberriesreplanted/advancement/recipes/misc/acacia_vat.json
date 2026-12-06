@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "oreberriesreplanted:acacia_vat"
+        "recipes": "oreberriesreplanted:acacia_vat"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

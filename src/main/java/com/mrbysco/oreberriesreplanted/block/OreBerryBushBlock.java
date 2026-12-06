@@ -24,6 +24,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -50,6 +51,14 @@ public class OreBerryBushBlock extends Block {
 		this.oreType = oreType;
 	}
 
+	public static boolean isntSolid(BlockState blockState, BlockGetter blockGetter, BlockPos pos) {
+		return false;
+	}
+
+	public static boolean isntSolid(BlockState blockState, BlockGetter blockGetter, BlockPos pos, AABB aabb) {
+		return false;
+	}
+
 	public int getDensity() {
 		return oreType.getDensity();
 	}
@@ -60,10 +69,6 @@ public class OreBerryBushBlock extends Block {
 
 	protected ItemLike getBerryItem() {
 		return berryItem.get();
-	}
-
-	public static boolean isntSolid(BlockState state, BlockGetter reader, BlockPos pos) {
-		return false;
 	}
 
 	public IntegerProperty getAgeProperty() {

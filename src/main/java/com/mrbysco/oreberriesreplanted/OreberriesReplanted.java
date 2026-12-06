@@ -26,10 +26,9 @@ public class OreberriesReplanted {
 	public static final Logger LOGGER = LogUtils.getLogger();
 
 	public OreberriesReplanted(IEventBus eventBus, Dist dist, ModContainer container) {
-		container.registerConfig(ModConfig.Type.COMMON, OreBerriesConfig.commonSpec);
+		container.registerConfig(ModConfig.Type.LOCAL, OreBerriesConfig.commonSpec);
 		eventBus.register(OreBerriesConfig.class);
 
-		eventBus.addListener(this::commonSetup);
 		eventBus.addListener(this::registerCapabilities);
 
 		OreBerryRegistry.BLOCKS.register(eventBus);
@@ -40,7 +39,7 @@ public class OreberriesReplanted {
 		OreBerryTab.CREATIVE_MODE_TABS.register(eventBus);
 		OreBerryRecipes.RECIPE_TYPES.register(eventBus);
 		OreBerryRecipes.RECIPE_SERIALIZERS.register(eventBus);
-		OreBerryRegistry.FEATURES.register(eventBus);
+		OreBerryRegistry.FEATURE_TYPES.register(eventBus);
 		OreBerryPlacementModifiers.PLACEMENT_MODIFIERS.register(eventBus);
 		OreBerryRegistry.load();
 
@@ -56,11 +55,5 @@ public class OreberriesReplanted {
 	public void registerCapabilities(RegisterCapabilitiesEvent event) {
 		event.registerBlockEntity(Capabilities.Item.BLOCK, OreBerryRegistry.VAT_BLOCK_ENTITY.get(), VatBlockEntity::getHandler);
 		event.registerBlockEntity(Capabilities.Fluid.BLOCK, OreBerryRegistry.VAT_BLOCK_ENTITY.get(), VatBlockEntity::getTank);
-	}
-
-	private void commonSetup(FMLCommonSetupEvent event) {
-		event.enqueueWork(() -> {
-			OreBerryRegistry.registerBlockData();
-		});
 	}
 }

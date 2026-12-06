@@ -1,0 +1,14 @@
+{
+  "type": "oreberriesreplanted:oreberry_bush",
+  "chance": 14,
+  "state": {
+    "id": "oreberriesreplanted:silver_oreberry_bush",
+    "properties": {
+      "age": "3"
+    }
+  },
+  "target": {
+    "predicate_type": "minecraft:tag_match",
+    "tag": "minecraft:base_stone_overworld"
+  }
+}

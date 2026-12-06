@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "oreberriesreplanted:dark_oak_vat"
+        "recipes": "oreberriesreplanted:dark_oak_vat"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
