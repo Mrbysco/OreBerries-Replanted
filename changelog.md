@@ -1,1 +1,1 @@
-* Fix classes the smelting recipes extend
+* Update to 26.3
