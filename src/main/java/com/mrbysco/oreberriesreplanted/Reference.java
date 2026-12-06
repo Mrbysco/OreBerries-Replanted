@@ -17,7 +17,7 @@ public class Reference {
 	public static final String ZINC_TOOLTIP = MOD_ID + ".zinc_oreberry.tooltip";
 	public static final String SILVER_TOOLTIP = MOD_ID + ".silver_oreberry.tooltip";
 	public static final String ESSENCE_TOOLTIP = MOD_ID + ".essence_berry.tooltip";
-	
+
 	public static Identifier modLoc(String path) {
 		return Identifier.fromNamespaceAndPath(MOD_ID, path);
 	}

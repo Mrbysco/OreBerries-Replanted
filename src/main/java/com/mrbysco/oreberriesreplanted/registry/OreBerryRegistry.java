@@ -10,11 +10,9 @@ import com.mrbysco.oreberriesreplanted.item.EssenceBerryItem;
 import com.mrbysco.oreberriesreplanted.item.OreBerryItem;
 import com.mrbysco.oreberriesreplanted.item.TooltipBlockItem;
 import com.mrbysco.oreberriesreplanted.worldgen.OreBerryBushFeature;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FlowerPotBlock;
 import net.minecraft.world.level.block.SoundType;
@@ -30,7 +28,6 @@ import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
-import java.util.Objects;
 import java.util.function.Supplier;
 
 public class OreBerryRegistry {

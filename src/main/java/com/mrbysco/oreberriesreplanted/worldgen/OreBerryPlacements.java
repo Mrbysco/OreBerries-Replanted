@@ -28,7 +28,7 @@ public class OreBerryPlacements {
 	public static final ResourceKey<PlacedFeature> ZINC_OREBERRY_BUSH_FEATURE = createKey("zinc_oreberry_bush");
 	public static final ResourceKey<PlacedFeature> SILVER_OREBERRY_BUSH_FEATURE = createKey("silver_oreberry_bush");
 	public static final ResourceKey<PlacedFeature> ESSENCE_BERRY_BUSH_FEATURE = createKey("essence_berry_bush");
-	
+
 	public static ResourceKey<PlacedFeature> createKey(String path) {
 		return ResourceKey.create(Registries.PLACED_FEATURE, Reference.modLoc(path));
 	}
