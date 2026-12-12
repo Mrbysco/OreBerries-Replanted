@@ -180,7 +180,9 @@ if (System.getenv().CURSEFORGE_KEY) {
         mainFile.changelog = file("$project.rootDir/changelog.md")
         mainFile.changelogType = 'markdown'
 
-        mainFile.addOptional(/*"botany-pots", */"roughly-enough-items", "jei")
+        mainFile.addOptional("botany-pots")
+        mainFile.addOptional("roughly-enough-items")
+        mainFile.addOptional("jei")
     }
 }
 
@@ -197,7 +199,7 @@ if (System.getenv().MODRINTH_KEY) {
         loaders = ["neoforge"]
 
         dependencies {
-//            optional.project "botany-pots"
+            optional.project "botany-pots"
             optional.project "rei"
             optional.project "jei"
         }
