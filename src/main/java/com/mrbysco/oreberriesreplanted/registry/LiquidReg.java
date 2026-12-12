@@ -56,7 +56,7 @@ public class LiquidReg {
 	}
 
 	public static BaseFlowingFluid.Properties createProperties(Supplier<FluidType> type, Supplier<BaseFlowingFluid> still,
-															   Supplier<BaseFlowingFluid> flowing, Supplier<BucketItem> bucket) {
+	                                                           Supplier<BaseFlowingFluid> flowing, Supplier<BucketItem> bucket) {
 		return new BaseFlowingFluid.Properties(type, still, flowing).bucket(bucket);
 	}
 
