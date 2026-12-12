@@ -6,7 +6,7 @@
     },
     {
       "value": {
-        "tag": "forge:ores/lapis",
+        "tag": "c:ores/lapis",
         "type": "neoforge:tag_empty"
       },
       "type": "neoforge:not"
@@ -14,10 +14,13 @@
   ],
   "type": "botanypots:soil",
   "input": {
-    "tag": "forge:ores/lapis"
+    "tag": "c:ores/lapis"
   },
   "display": {
-    "block": "minecraft:lapis_ore"
+    "type": "botanypots:simple",
+    "block_state": {
+      "block": "minecraft:lapis_ore"
+    }
   },
   "categories": [
     "lapis_ore"

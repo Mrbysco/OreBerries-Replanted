@@ -6,7 +6,7 @@
     },
     {
       "value": {
-        "tag": "forge:ores/copper",
+        "tag": "c:ores/copper",
         "type": "neoforge:tag_empty"
       },
       "type": "neoforge:not"
@@ -14,10 +14,13 @@
   ],
   "type": "botanypots:soil",
   "input": {
-    "tag": "forge:ores/copper"
+    "tag": "c:ores/copper"
   },
   "display": {
-    "block": "minecraft:stone"
+    "type": "botanypots:simple",
+    "block_state": {
+      "block": "minecraft:copper_ore"
+    }
   },
   "categories": [
     "copper_ore"

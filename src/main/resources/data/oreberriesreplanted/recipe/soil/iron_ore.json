@@ -6,7 +6,7 @@
     },
     {
       "value": {
-        "tag": "forge:ores/iron",
+        "tag": "c:ores/iron",
         "type": "neoforge:tag_empty"
       },
       "type": "neoforge:not"
@@ -14,10 +14,13 @@
   ],
   "type": "botanypots:soil",
   "input": {
-    "tag": "forge:ores/iron"
+    "tag": "c:ores/iron"
   },
   "display": {
-    "block": "minecraft:iron_ore"
+    "type": "botanypots:simple",
+    "block_state": {
+      "block": "minecraft:iron_ore"
+    }
   },
   "categories": [
     "iron_ore"

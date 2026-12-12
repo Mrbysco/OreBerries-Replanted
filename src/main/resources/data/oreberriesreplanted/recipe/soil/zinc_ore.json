@@ -6,7 +6,7 @@
     },
     {
       "value": {
-        "tag": "forge:ores/zinc",
+        "tag": "c:ores/zinc",
         "type": "neoforge:tag_empty"
       },
       "type": "neoforge:not"
@@ -14,10 +14,13 @@
   ],
   "type": "botanypots:soil",
   "input": {
-    "tag": "forge:ores/zinc"
+    "tag": "c:ores/zinc"
   },
   "display": {
-    "block": "minecraft:stone"
+    "type": "botanypots:simple",
+    "block_state": {
+      "block": "minecraft:stone"
+    }
   },
   "categories": [
     "zinc_ore"

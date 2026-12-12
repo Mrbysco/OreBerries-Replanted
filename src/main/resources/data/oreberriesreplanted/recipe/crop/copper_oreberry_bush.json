@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "botanypots"
+    },
+    {
+      "value": {
+        "tag": "c:ores/copper",
+        "type": "neoforge:tag_empty"
+      },
+      "type": "neoforge:not"
+    }
+  ],
+  "type": "botanypots:block_derived_crop",
+  "block": "oreberriesreplanted:copper_oreberry_bush",
+  "soil": {
+    "tag": "c:ores/copper"
+  },
+  "categories": [
+    "copper_ore"
+  ],
+  "grow_time": 1200,
+  "display": {
+    "type": "botanypots:simple",
+    "block_state": {
+      "block": "oreberriesreplanted:copper_oreberry_bush",
+      "properties": {
+        "age": "3"
+      }
+    }
+  },
+  "drops": [
+    {
+      "type": "botanypots:loot_table",
+      "table_id": "oreberriesreplanted:botanypots/oreberriesreplanted/crop/copper_oreberry_bush"
+    }
+  ]
+}

@@ -6,7 +6,7 @@
     },
     {
       "value": {
-        "tag": "forge:ores/gold",
+        "tag": "c:ores/gold",
         "type": "neoforge:tag_empty"
       },
       "type": "neoforge:not"
@@ -14,10 +14,13 @@
   ],
   "type": "botanypots:soil",
   "input": {
-    "tag": "forge:ores/gold"
+    "tag": "c:ores/gold"
   },
   "display": {
-    "block": "minecraft:gold_ore"
+    "type": "botanypots:simple",
+    "block_state": {
+      "block": "minecraft:gold_ore"
+    }
   },
   "categories": [
     "gold_ore"

@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "botanypots"
+    },
+    {
+      "value": {
+        "tag": "c:ores/uranium",
+        "type": "neoforge:tag_empty"
+      },
+      "type": "neoforge:not"
+    }
+  ],
+  "type": "botanypots:block_derived_crop",
+  "block": "oreberriesreplanted:uranium_oreberry_bush",
+  "soil": {
+    "tag": "c:ores/uranium"
+  },
+  "grow_time": 1200,
+  "display": {
+    "type": "botanypots:simple",
+    "block_state": {
+      "block": "oreberriesreplanted:uranium_oreberry_bush",
+      "properties": {
+        "age": "3"
+      }
+    }
+  },
+  "drops": [
+    {
+      "type": "botanypots:loot_table",
+      "table_id": "oreberriesreplanted:botanypots/oreberriesreplanted/crop/uranium_oreberry_bush"
+    }
+  ]
+}

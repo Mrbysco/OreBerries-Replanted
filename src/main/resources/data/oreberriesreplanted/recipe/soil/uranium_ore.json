@@ -6,7 +6,7 @@
     },
     {
       "value": {
-        "tag": "forge:ores/uranium",
+        "tag": "c:ores/uranium",
         "type": "neoforge:tag_empty"
       },
       "type": "neoforge:not"
@@ -14,10 +14,13 @@
   ],
   "type": "botanypots:soil",
   "input": {
-    "tag": "forge:ores/uranium"
+    "tag": "c:ores/uranium"
   },
   "display": {
-    "block": "minecraft:stone"
+    "type": "botanypots:simple",
+    "block_state": {
+      "block": "minecraft:stone"
+    }
   },
   "categories": [
     "uranium_ore"

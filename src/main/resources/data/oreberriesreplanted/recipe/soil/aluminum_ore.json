@@ -6,7 +6,7 @@
     },
     {
       "value": {
-        "tag": "forge:ores/aluminum",
+        "tag": "c:ores/aluminum",
         "type": "neoforge:tag_empty"
       },
       "type": "neoforge:not"
@@ -14,10 +14,13 @@
   ],
   "type": "botanypots:soil",
   "input": {
-    "tag": "forge:ores/aluminum"
+    "tag": "c:ores/aluminum"
   },
   "display": {
-    "block": "minecraft:stone"
+    "type": "botanypots:simple",
+    "block_state": {
+      "block": "minecraft:stone"
+    }
   },
   "categories": [
     "aluminum_ore"
